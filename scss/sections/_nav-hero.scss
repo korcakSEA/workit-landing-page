@@ -1,0 +1,142 @@
+@use '../components/base' as *;
+
+.hero-main {
+  width: 100%;
+  overflow: hidden;
+  background-color: $clr-purple-100;
+}
+
+.hero {
+  background-color: $clr-purple-900;
+  color: $clr-white;
+
+  .nav {
+    padding: px-to-rem(32) px-to-rem(20) 0;
+
+    @include respond-to(tablet) {
+      padding: px-to-rem(44) px-to-rem(32) 0;
+
+    }
+
+    @include respond-to(tablet) {
+
+      padding: px-to-rem(56) px-to-rem(80) 0;
+      margin-inline: auto;
+    }
+
+    &__layout {
+      max-width: 70rem;
+      margin-inline: auto;
+
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &__link {
+      @include text-preset-5;
+      color: $clr-white;
+      text-decoration-thickness: 3px;
+      text-decoration-color: $clr-green;
+      text-underline-offset: 9px;
+      display: flex;
+      flex-direction: column;
+      transition: color 0.3s ease-in;
+
+      &:hover,
+      &:focus,
+      &:active {
+        color: $clr-green;
+      }
+    }
+  }
+
+  &__sub {
+    padding-block: px-to-rem(56) px-to-rem(144);
+    padding-inline: px-to-rem(20);
+
+    @include respond-to(tablet) {
+      padding-inline: px-to-rem(44);
+      background-image: url('../../assets/images/bg-pattern-1.svg'), url('../../assets/images/bg-pattern-2.svg');
+      background-repeat: no-repeat;
+      background-position:
+        calc(20% - 305px) 7%, // default left-top : 0% 0%, if you use positon names as below , percentage does not work. Besides for the left image percante makes it dynamic (or I could say , dols the images position stable), for the right-bottom image vw works well. 
+        right calc(5vw - 100px) bottom calc(100% - 220px); // right-bottom image
+    }
+
+    @include respond-to(desktop) {
+      padding-block: px-to-rem(56) px-to-rem(296);
+      padding-inline: px-to-rem(80);
+    }
+
+    &-content {
+      max-width: 41ch;
+
+      @include respond-to(tablet) {
+        max-width: 62ch;
+      }
+
+      margin-inline: auto;
+      text-align: center;
+
+      h1 {
+        @include text-preset-1;
+        margin-bottom: px-to-rem(40);
+
+        span {
+          text-decoration: underline;
+          text-decoration-thickness: 3px;
+          text-decoration-color: $clr-green;
+          text-underline-offset: 9px;
+        }
+      }
+
+      button {
+        @extend %btn-shared;
+      }
+    }
+
+  }
+}
+
+.curved-div {
+  max-width: 100%;
+  height: 24px;
+  @include respond-to(tablet){
+    height: 56px;
+  }
+    @include respond-to(desktop){
+    height:72px;
+  }
+  overflow: hidden;
+  position: relative;
+  background-color: $clr-purple-100;
+
+  .ellipse-purple-900 {
+    @include ellipse($clr-purple-900);
+  }
+
+}
+
+.illustration-container{
+  width: 100%;
+  background-color: $clr-purple-100;
+}
+.illustration {
+  width: clamp(22.5rem, 13.5rem + 50vw, 47.9375rem);
+  position: relative;
+  z-index: 2;
+  margin-top: -104px;
+  margin-inline: auto;
+  padding-inline: px-to-rem(20);
+
+  @include respond-to(tablet) {
+    padding-inline: px-to-rem(44);
+    margin-top: -145px;
+  }
+
+  @include respond-to(desktop) {
+    padding-inline: 0;
+    margin-top: -280px;
+  }
+  
+}

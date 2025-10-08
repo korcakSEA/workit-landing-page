@@ -1,0 +1,48 @@
+@font-face {
+  font-family: "Fraunces";
+  font-display: swap;
+  src: url('../../assets/fonts/fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: "Fraunces144";
+  font-display: swap;
+
+  src: url('../../assets/fonts/fraunces/static/Fraunces_144pt-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-display: swap;
+
+  src: url('../../assets/fonts/manrope/Manrope-VariableFont_wght.ttf') format('truetype');
+}
+
+@mixin text-style($family, $size, $weight, $lineHeight, $letterSpacing) {
+  font-family: $family, sans-serif;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $lineHeight;
+  letter-spacing: $letterSpacing;
+}
+
+
+@mixin text-preset-1 () {
+  @include text-style("Fraunces144", clamp(3rem, 2.3rem + 3vw, 5rem), 500, 1, 0px);
+}
+
+@mixin text-preset-2 () {
+  @include text-style("Fraunces144", clamp(2rem, 1.5rem + 2.25vw, 3.5rem), 600, 1.2, 0px);
+}
+
+@mixin text-preset-3 () {
+  @include text-style("Fraunces144", clamp(1.5rem, 1.3rem + 0.75vw, 2rem), 600, 1.2, 0px);
+}
+
+@mixin text-preset-4 () {
+  @include text-style("Manrope", clamp(1rem, 0.8rem + 0.5vw, 1.125rem), 400, 1.8, 0px);
+}
+
+@mixin text-preset-5 () {
+  @include text-style("Manrope", 1rem, 700, 1.5, 0px);
+}

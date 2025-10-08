@@ -1,0 +1,94 @@
+@use '../components/base' as *;
+
+.cta {
+  padding: px-to-rem(112) px-to-rem(20) 0;
+
+  @include respond-to(tablet) {
+    padding-inline: px-to-rem(44);
+  }
+
+  @include respond-to(desktop) {
+    padding-inline: px-to-rem(80);
+  }
+
+  .content {
+    max-width: px-to-rem(1120);
+    display: grid;
+    grid-template-columns: auto;
+
+    @include respond-to(tablet) {
+      grid-template-columns: max-content 1fr;
+    }
+
+    .headshot {
+      img {
+        margin-inline: auto;
+        width: px-to-rem(280);
+
+        @include respond-to(desktop) {
+          width: px-to-rem(477);
+        }
+      }
+    }
+
+    .content__container {
+      @include respond-to(tablet) {
+        max-width: px-to-rem(730);
+        padding-top: px-to-rem(168);
+        position: relative;
+        z-index: 2;
+        margin-left: -110px;
+      }
+
+    }
+
+    .cta-content {
+      background-color: $clr-purple-900;
+      padding: px-to-rem(32);
+      text-align: center;
+      margin-top: -48px;
+      position: relative;
+      z-index: 999;
+
+      @include respond-to(tablet) {
+        text-align: start;
+        padding: px-to-rem(48);
+        margin-top: 0;
+
+        // If you actually want the image to bleed outside the container, you can’t rely on background-position alone — you need an absolutely positioned pseudo-element (like we discussed before).
+        &::after {
+          content: "";
+          position: absolute;
+          right: calc(4vw + 7px);
+          bottom: calc(4vw - 115px);
+          width: 200px;
+          height: 200px;
+          background: url('../../assets/images/bg-pattern-3.svg') no-repeat center/contain;
+          z-index: -1;
+        }
+
+
+      }
+
+      @include respond-to(desktop) {
+        padding: px-to-rem(64);
+      }
+
+      h2 {
+        @include text-preset-2;
+        color: $clr-white;
+      }
+
+      p {
+        @include text-preset-4;
+        color: $clr-white;
+        margin-block: px-to-rem(32);
+      }
+
+      button {
+        @extend %btn-shared;
+      }
+    }
+  }
+
+}

@@ -1,0 +1,31 @@
+@use '../components/base' as *;
+
+footer {
+  position: relative;
+  z-index: 1; // keep above page background but below CTA overflow
+  background-color: $clr-white; // or any color you prefer
+  padding: px-to-rem(80);
+
+  @include respond-to(desktop) {
+    padding-block: px-to-rem(112);
+  }
+
+  img {
+    margin-inline: auto;
+  }
+
+  .social-media {
+    display: flex;
+    gap: px-to-rem(28);
+    margin-top: px-to-rem(56);
+  }
+
+  .social-icon svg path {
+    fill: $clr-purple-500;
+    transition: fill 0.3s ease-in;
+
+    &:hover {
+      fill: $clr-purple-900;
+    }
+  }
+}
